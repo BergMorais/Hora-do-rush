@@ -1,0 +1,289 @@
+:root {
+  --primary: #ff6600;
+  --accent: #ffcc00;
+  --dark-bg: radial-gradient(circle at 50% 30%, #001220, #000);
+  --light-bg: linear-gradient(180deg, #ffffff, #e6e6e6);
+  --dark-text: #f5f5f5;
+  --light-text: #222;
+  --card-dark: linear-gradient(90deg, #002b5b, #004080);
+  --card-light: linear-gradient(90deg, #dce9ff, #a9c7ff);
+  --success: linear-gradient(90deg, #00b347, #006622);
+}
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: var(--dark-bg);
+  color: var(--dark-text);
+  transition: 0.5s;
+}
+body.light {
+  background: var(--light-bg);
+  color: var(--light-text);
+}
+header {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 0 15px rgba(255, 100, 0, 0.4);
+}
+header h1 {
+  font-size: 1.5em;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#darkToggle {
+  cursor: pointer;
+  font-size: 1.5em;
+  color: #fff;
+  transition: 0.3s;
+}
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+body.light main {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+.config {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.config input,
+.config select,
+.config button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1em;
+}
+.config button {
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.config button:hover {
+  background: #e65c00;
+}
+.config .btn-red {
+  background: #c62828;
+}
+/* ✅ Centraliza os botões lado a lado */
+.button-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.stat {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 15px;
+  border-radius: 10px;
+  text-align: center;
+  min-width: 100px;
+}
+body.light .stat {
+  background: #eee;
+}
+.missoes {
+  margin-top: 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: center;
+  background: var(--card-dark);
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-size: 1.05em;
+  min-height: 70px; /* torna mais alto e tocável */
+}
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-dark);
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-size: 1.05em;
+  min-height: 70px; /* torna mais alto e tocável */
+}
+
+body.light .card {
+  background: var(--card-light);
+}
+
+.card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
+}
+
+/* cards concluídos */
+.card.concluida {
+  background: var(--success);
+  opacity: 0.8;
+  text-decoration: line-through;
+}
+
+/* ====== RESPONSIVIDADE ====== */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column; /* exibe km e valor empilhados */
+    text-align: center;
+    gap: 8px;
+    padding: 20px 15px;
+    font-size: 1.1em;
+  }
+
+  .card i {
+    width: 24px;
+    height: 24px;
+  }
+
+  .km,
+  .valor {
+    display: inline-block;
+    font-weight: 600;
+  }
+}
+body.light .valor {
+  color: #b25b00;
+}
+body.light .km {
+  color: #004080;
+}
+.barra-xp {
+  height: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+body.light .barra-xp {
+  background: #ddd;
+}
+.xp {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  width: 0%;
+  transition: width 0.5s ease;
+}
+.level {
+  text-align: right;
+  font-weight: bold;
+  color: var(--accent);
+}
+.corrida {
+  background: var(--accent);
+  border-radius: 10px;
+  padding: 15px;
+  color: #222;
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+}
+.corrida input {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #cc7700;
+  margin-right: 5px;
+  background: #ffcc80;
+  color: #222;
+}
+.corrida button {
+  background: #222;
+  color: var(--accent);
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+#resultado {
+  margin-top: 10px;
+}
+#escolha button {
+  margin: 8px 5px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#aceitar {
+  background: #00b347;
+  color: #fff;
+}
+#recusar {
+  background: #c62828;
+  color: #fff;
+}
+.popup {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--primary);
+  color: #fff;
+  padding: 15px 25px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: 0.4s;
+}
+.popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#darkToggle {
+  cursor: pointer;
+  font-size: 1.5em;
+  color: white;
+  background: transparent;
+  border: none;
+}
+body.light #darkToggle {
+  color: #222;
+}
+
+main {
+  max-width: 900px;
+  margin: 25px auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  transition: background 0.5s, color 0.5s;
+}
+body.light main {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
